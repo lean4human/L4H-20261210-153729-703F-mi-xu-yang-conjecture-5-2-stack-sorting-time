@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The setting begins at length three, and here twice the length minus five is already positive.",
+      "clause": "permutation-domain",
+      "conclusion": "Each admissible input is subject to the biconditional between its exact sorting time and the stated form.",
+      "definitions": "The paper’s set of permutations is represented by the lists permuting the increasing list from one through n.",
+      "dependencies": "The two guards use Nat order, List.range prime and List.Perm. The range has length n and starts at one.",
+      "hypotheses": "The two implications restrict the input using the same guards for the size and the list permutation relation.",
+      "nonvacuity": "The increasing list witnesses the permutation domain at each allowed size, including the first size.",
+      "quantifiers": "The conjecture ranges over every size in the setting of Lemma 5.5 and every input permutation of that size.",
+      "scope_and_credit": "The range is explicit in Lemma 5.5 on printed page 7 and inherited by the conjecture that immediately follows.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A word shorter than the pattern has no equal-length witness, so the empty middle word avoids the three-letter pattern.",
+      "clause": "pattern-containment",
+      "conclusion": "A Boolean witness for some subsequence yields containment. Avoidance negates the resulting containment proposition.",
+      "definitions": "Equal lengths and agreement on all strict comparisons express order isomorphism. List.sublists enumerates subsequences.",
+      "dependencies": "The check uses bounds from List.range and the equal-length guard, so indexed reads inspect actual elements of both lists.",
+      "hypotheses": "The patterns and admissible inputs have distinct entries, and the two stack procedures only move those entries.",
+      "nonvacuity": "On a two-entry stack of distinct entries, the decreasing and increasing patterns distinguish the two possible orders.",
+      "quantifiers": "Containment tests existence over subsequences, with comparisons checked for every pair of positions in a candidate.",
+      "scope_and_credit": "The relative-order subsequence definition is from §2, p. 2. The same definition serves the stack restrictions and the middle word.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty stack admits a singleton for these length-two restrictions, and the empty-input branch emits all remaining entries.",
+      "clause": "stack-procedure",
+      "conclusion": "The run concatenates the entries emitted before reading the next input with the recursively generated output.",
+      "definitions": "The head stores the stack top. Pop recursion accumulates output in its original pop order, and the empty-input branch flushes the stack.",
+      "dependencies": "Each failed test calls the helper on the stack tail. Each successful input-handling step passes the remaining input to the main recursion.",
+      "hypotheses": "The maps initialize the stack with the empty list. At each step the tentative push is tested against its map-specific avoidance rule.",
+      "nonvacuity": "With a nonempty input the run always makes progress by a legal push after finitely many pops, possibly with zero pops.",
+      "quantifiers": "The procedure applies to each input entry in order. For a blocked push it processes the current top before retrying the same entry.",
+      "scope_and_credit": "The push and pop rule is in §1, p. 1. The flush is the terminal pop convention used in the paper, for example in the proof of Lemma 4.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton contains neither length-two pattern, so each map accepts its first entry and each retry can eventually push.",
+      "clause": "stack-maps",
+      "conclusion": "The West stack accepts no 21. The partial stack accepts stacks with at most one of the two possible length-two patterns.",
+      "definitions": "West uses the family containing only 21 with threshold zero. The partial map uses 12 and 21 with threshold one.",
+      "dependencies": "The shared predicate deduplicates the family and then counts matching members. The two empty-stack instances are wired at Target.lean lines 44–50.",
+      "hypotheses": "Both thresholds count pattern types and apply to the stack read top-first. A pattern type contributes once regardless of its number of occurrences.",
+      "nonvacuity": "A stack with the single increasing pair satisfies both restrictions, while the partial map also permits a single decreasing pair.",
+      "quantifiers": "For each tentative stack the code counts the distinct members of the restriction family that occur, with containment tested separately for each member.",
+      "scope_and_credit": "The West restriction is printed on p. 1 and the partial map is named on p. 2. These are the two maps in the paper’s composition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the iterate is the original input and there are no smaller indices. This permits time zero for the identity.",
+      "clause": "sorting-time",
+      "conclusion": "Reaching the identity at j together with missing it at all smaller indices expresses the least nonnegative sorting time.",
+      "definitions": "A single iteration applies the partial map to the input and then West’s map. The increasing identity list has the input length.",
+      "dependencies": "The formal statement uses function iteration, equality and natural order. Eventual attainment justifies the paper’s definition of a least index.",
+      "hypotheses": "The input is a permutation of one through n, so its list length equals n and the identity list starts at one.",
+      "nonvacuity": "The identity has first hit zero. Theorem 5.1 on p. 6 supplies eventual attainment for every permutation in the domain.",
+      "quantifiers": "The index j is a natural number. The defining clause considers every smaller natural index i to express first attainment.",
+      "scope_and_credit": "The first-hit convention is the final paragraph of p. 6, and the order of the two maps agrees with the definition of the machine and §5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to three the middle range has length zero and its sole permutation is empty, giving the word 213.",
+      "clause": "extremal-form",
+      "conclusion": "The list is the concatenation of 2, the middle word, 1 and n, with an explicit permutation test and 213 avoidance on the middle word.",
+      "definitions": "Membership of the middle word in the 213-avoiding class is read up to relative order on the available labels.",
+      "dependencies": "List.range prime starting at three with length n minus three implements the middle alphabet. Containment uses order-isomorphic subsequences.",
+      "hypotheses": "The full input is a permutation of one through n, so fixing the first and last two entries leaves exactly three through n minus one.",
+      "nonvacuity": "The empty word satisfies the middle constraints at length three. At larger sizes the increasing middle word also avoids 213.",
+      "quantifiers": "The right-hand side asserts existence of a middle word for each individual admissible input and size.",
+      "scope_and_credit": "This is the form written in Lemma 5.5 and Conjecture 5.2. Standardizing the middle word preserves the comparisons in the source’s avoidance notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length three belongs to the range and has threshold one. The archived permutation 132 makes the forward implication false there.",
+      "clause": "two-directions",
+      "conclusion": "The forward implication forces the form from the exact time. The reverse implication gives the exact time for every input of that form.",
+      "definitions": "The left side is exact first-hit time for the specified composition and the right side is the existential 213-avoiding middle form.",
+      "dependencies": "The target unfolds to the archived claim on both sides. The paper’s Lemma 5.5 supplies the reverse implication and is credited in the reading.",
+      "hypotheses": "The length and permutation conditions precede the biconditional. The time equality is the premise of its forward direction.",
+      "nonvacuity": "The declared form has inputs in the domain, and the fixed Trureturing declaration supplies a concrete input with the stated time.",
+      "quantifiers": "There is a biconditional for every admissible n and every permutation in the corresponding set.",
+      "scope_and_credit": "Mi, Xu and Yang stated the full equivalence as Conjecture 5.2. The fixed Trureturing result refutes its forward implication and hence the full equivalence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e2f80f162aa1e748413481f06ff6e27ef8708f672a791901a541eeae5f3a4a83",
+  "repository": "lean4human/L4H-20261210-153729-703F-mi-xu-yang-conjecture-5-2-stack-sorting-time",
+  "reviewer_operation": "site-review-HMJXqyxLVUVZmcLlv-XBJRmOasPii_JbMgH1QgOtlQ8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses trace the whole biconditional to Conjecture 5.2 on p. 7, including the size and permutation guards from Lemma 5.5, the two stack restrictions and relative-order containment on pp. 1–2, the order of composition, the first-hit convention on p. 6, and the full middle-word condition. They distinguish the two directions and the separate maximum-value conjecture. The setting includes length three, where the fixed Trureturing result refutes the necessity implication of the same target.",
+  "source_digest": "48aa66cd4a11d3c136f0675ca466dfecde6b24c31263473b2bca0939fc93f4c3",
+  "target_id": "proposition"
+}
