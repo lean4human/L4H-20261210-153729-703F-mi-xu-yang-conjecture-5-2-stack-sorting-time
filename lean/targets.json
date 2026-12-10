@@ -24,6 +24,30 @@
           "value": "这个猜想要求完整刻画恰好需要应用部分受限栈机器 $2n-5$ 次的输入排列。"
         }
       },
+      "review": {
+        "boundary_cases": "The first allowed length is three. The target time there is one, the middle word is empty and the form consists of the single word 213. The identity first hits at index zero.",
+        "correspondence": {
+          "conclusion": "For each admitted input, exact first-hit time $2n-5$ is equivalent to being the concatenation $2\\,\\sigma\\,1\\,n$ with the specified 213-avoiding middle word.",
+          "correspondence": "The frozen list definitions implement the two push and pop procedures, compare first hits against the increasing identity list, and use the correct alphabet and pattern test for the middle word.",
+          "definitions": "Use the top-first stack rules on pp. 1–2 and relative-order subsequences on p. 2. Apply $t$ before West’s $s$ and use the first hit on p. 6.",
+          "hypotheses": "The guards quantify every natural size at least three and every list permuting the entries one through that size.",
+          "reviewer": "site-review-HMJXqyxLVUVZmcLlv-XBJRmOasPii_JbMgH1QgOtlQ8",
+          "scope": "The biconditional is the full Conjecture 5.2. The separate maximum in Conjecture 5.1 is another assertion. Lemma 5.5 supplies sufficiency and the later Trureturing result refutes necessity.",
+          "source_statement": "Conjecture 5.2, §5, printed and PDF p. 7, asks for a biconditional about the exact time $2n-5$. The preceding Lemma 5.5 fixes the setting $n\\ge 3$."
+        },
+        "dependencies": "Theorem 5.1 gives eventual attainment on p. 6. The Lean target imports Mathlib.Data.List.Sublists and defines the first-hit predicate directly. The fixed external declaration supplies the later disproof.",
+        "domains": "Sizes and iteration indices are natural numbers. Each input is a permutation of the identity alphabet and the middle word permutes the remaining labels from three through n minus one.",
+        "evidence": {
+          "audit_sha256": "567d2c2a0b9bf61a548f425361f8e3553ee4e26c22532c9fd8adaf73e79f755a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e2f80f162aa1e748413481f06ff6e27ef8708f672a791901a541eeae5f3a4a83"
+        },
+        "nonvacuity": "The permutation domain contains the identity at each allowed size, and the required form contains 213 at length three. The separate counterexample 132 also satisfies the input guards and reaches the stated time.",
+        "preparer": "site-publication-d0e6db1b64fcab5cb23b258f68979a9cf2174464",
+        "reviewer": "site-review-HMJXqyxLVUVZmcLlv-XBJRmOasPii_JbMgH1QgOtlQ8",
+        "source_sha256": "48aa66cd4a11d3c136f0675ca466dfecde6b24c31263473b2bca0939fc93f4c3",
+        "target_digest": "f31687e4ba4134dc0fa3f3c01b5438764f7f691e8eb52e8b318ed4a3ca1e3fc1"
+      },
       "source": {
         "authors": [
           "Jared Mi",
@@ -36,7 +60,7 @@
         "revision": "d0e6db1b64fcab5cb23b258f68979a9cf2174464",
         "sha256": "48aa66cd4a11d3c136f0675ca466dfecde6b24c31263473b2bca0939fc93f4c3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f31687e4ba4134dc0fa3f3c01b5438764f7f691e8eb52e8b318ed4a3ca1e3fc1"
     }
   }
